@@ -1,8 +1,8 @@
 
 'use client';
 
-import { useState } from 'react';
-import { products } from '@/lib/products';
+import { useState, useEffect } from 'react';
+import { products, type Product } from '@/lib/products';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -10,17 +10,18 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ShieldCheck, Zap, GaugeCircle, Download, Youtube } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function ProductPage({ params }: { params: { id: string } }) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
   const { toast } = useToast();
+  const [product, setProduct] = useState<Product | null | undefined>(undefined);
 
-  const product = products.find((p) => p.id === params.id);
-
-  if (!product) {
-    notFound();
-  }
+  useEffect(() => {
+    const foundProduct = products.find((p) => p.id === params.id);
+    setProduct(foundProduct);
+  }, [params.id]);
 
   const handlePurchaseClick = () => {
     setIsDialogOpen(true);
@@ -42,6 +43,30 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       });
     }
   };
+  
+  if (product === undefined) {
+    return (
+        <div className="max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+                <div className="flex flex-col justify-center space-y-6">
+                    <div>
+                        <Skeleton className="h-10 w-3/4 mb-4" />
+                        <Skeleton className="h-20 w-full" />
+                    </div>
+                    <Skeleton className="h-24 w-full" />
+                    <div className="flex items-center justify-between">
+                        <Skeleton className="h-10 w-24" />
+                        <Skeleton className="h-12 w-36" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+  }
+
+  if (!product) {
+    notFound();
+  }
 
   return (
     <>
@@ -99,7 +124,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
           </DialogHeader>
           <div className="mt-4 flex flex-col gap-4">
             <Button asChild size="lg" onClick={handleSubscribeClick}>
-              <Link href="www.youtube.com/@Panel_007" target="_blank">
+              <Link href="https://www.youtube.com/@Panel_007" target="_blank">
                 <Youtube className="mr-2" />
                 Subscribe Now
               </Link>
