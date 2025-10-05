@@ -20,8 +20,9 @@ export function ThemeToggle() {
     setMounted(true)
   }, [])
 
+  // On the server and during the initial client render, show a disabled placeholder
+  // that is identical to what the client will render before hydration.
   if (!mounted) {
-    // Render a placeholder or nothing on the server and initial client render
     return (
       <Button variant="outline" size="icon" disabled>
         <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
@@ -31,6 +32,7 @@ export function ThemeToggle() {
     )
   }
 
+  // After mounting on the client, render the full interactive component.
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
