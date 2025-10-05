@@ -8,7 +8,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
-import { ShieldCheck, Zap, GaugeCircle, Download, Youtube, Send } from 'lucide-react';
+import { ShieldCheck, Zap, GaugeCircle, Download, Youtube } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
 export default function ProductPage({ params }: { params: { id: string } }) {
@@ -102,21 +102,18 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             </DialogDescription>
           </DialogHeader>
           <div className="mt-4 flex flex-col gap-4">
-            {!isSubscribed ? (
-              <Button asChild size="lg" onClick={handleSubscribeClick}>
-                <Link href="/#" target="_blank">
-                  <Youtube className="mr-2" />
-                  Subscribe Now
-                </Link>
-              </Button>
-            ) : (
-              <Button asChild size="lg">
-                <Link href="https://t.me/+OSdxXt2WVgJlMTdl" target="_blank">
-                  <Download className="mr-2" />
-                  Download on Telegram
-                </Link>
-              </Button>
-            )}
+            <Button asChild size="lg" onClick={handleSubscribeClick}>
+              <Link href="/#" target="_blank">
+                <Youtube className="mr-2" />
+                Subscribe Now
+              </Link>
+            </Button>
+            <Button asChild size="lg" disabled={!isSubscribed} variant="secondary">
+              <Link href="https://t.me/+OSdxXt2WVgJlMTdl" target="_blank">
+                <Download className="mr-2" />
+                Download on Telegram
+              </Link>
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
