@@ -1,5 +1,5 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
+import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
+import { Auth, getAuth } from 'firebase/auth';
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -11,11 +11,12 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-let app;
-if (firebaseConfig.apiKey) {
+let app: FirebaseApp | undefined;
+// this check is needed to prevent the app from crashing if the firebase config is not set
+if (firebaseConfig.apiKey && firebaseConfig.projectId) {
   app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 }
 
-const auth = app ? getAuth(app) : ({} as any);
+const auth: Auth = app ? getAuth(app) : ({} as Auth);
 
 export { app, auth };
