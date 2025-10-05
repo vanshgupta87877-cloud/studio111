@@ -1,5 +1,7 @@
 import { products } from '@/lib/products';
 import { ProductCard } from '@/components/product-card';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function Home() {
   return (
@@ -11,6 +13,14 @@ export default function Home() {
         <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
           The ultimate marketplace for high-performance Free Fire proxy files.
         </p>
+        <div className="mt-6 flex justify-center gap-4">
+          <Button asChild size="lg">
+            <Link href="/#products">Browse Products</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link href="/sign-up">Sign Up Now</Link>
+          </Button>
+        </div>
       </section>
 
       <section id="products">

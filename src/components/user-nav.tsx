@@ -32,10 +32,15 @@ export default function UserNav() {
 
   if (!user) {
     return (
-      <Button onClick={handleSignIn}>
-        <LogIn className="mr-2 h-4 w-4" />
-        Login
-      </Button>
+      <div className="flex items-center gap-2">
+        <Button onClick={handleSignIn} variant="outline">
+          <LogIn className="mr-2 h-4 w-4" />
+          Login
+        </Button>
+        <Button asChild>
+          <Link href="/sign-up">Sign Up</Link>
+        </Button>
+      </div>
     );
   }
 
