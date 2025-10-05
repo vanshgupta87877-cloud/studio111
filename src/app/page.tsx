@@ -2,6 +2,7 @@ import { products } from '@/lib/products';
 import { ProductCard } from '@/components/product-card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function Home() {
   return (
@@ -21,6 +22,18 @@ export default function Home() {
             <Link href="/sign-up">Sign Up Now</Link>
           </Button>
         </div>
+      </section>
+
+      <section className="mb-12">
+        <Image
+          src="https://storage.googleapis.com/stabl-agent-test-images/free-fire-proxy.png"
+          alt="Free Fire Proxy Server"
+          width={1200}
+          height={675}
+          className="rounded-lg shadow-lg mx-auto"
+          data-ai-hint="gaming poster"
+          priority
+        />
       </section>
 
       <section id="products">
