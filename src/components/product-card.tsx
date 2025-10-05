@@ -7,7 +7,6 @@ import type { Product } from '@/lib/products';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Star, Send, Download, Youtube } from 'lucide-react';
-import Image from 'next/image';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 
@@ -55,31 +54,11 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <>
       <Card className="group flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-primary/20">
-        <div className="relative">
-          <Image
-            src={product.imageUrl}
-            alt={product.name}
-            width={600}
-            height={300}
-            className="w-full h-40 object-cover"
-            data-ai-hint="gaming background"
-          />
-        </div>
         <CardContent className="p-4 flex-grow">
-          <div className="flex gap-4">
-            <Image
-              src={product.iconUrl}
-              alt={`${product.name} icon`}
-              width={80}
-              height={80}
-              className="rounded-lg w-20 h-20 object-cover"
-              data-ai-hint="gaming icon"
-            />
-            <div className="space-y-1">
-              <h3 className="text-xl font-bold truncate">{product.name}</h3>
-              <p className="text-sm text-muted-foreground">APK {product.version}</p>
-              <p className="text-sm text-muted-foreground">Full Unlocked</p>
-            </div>
+          <div className="space-y-1">
+            <h3 className="text-xl font-bold truncate">{product.name}</h3>
+            <p className="text-sm text-muted-foreground">APK {product.version}</p>
+            <p className="text-sm text-muted-foreground">Full Unlocked</p>
           </div>
           <div className="mt-4 space-y-2">
               <p className="text-xs text-muted-foreground">{product.updatedAt}</p>
