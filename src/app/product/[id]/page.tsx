@@ -7,11 +7,28 @@ import { products, type Product } from '@/lib/products';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Card, CardContent } from '@/components/ui/card';
-import { ShieldCheck, Zap, GaugeCircle, Download, Youtube } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { ShieldCheck, Zap, GaugeCircle, Download, Youtube, Star } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Separator } from '@/components/ui/separator';
+
+const StarRating = ({ rating }: { rating: number }) => {
+  return (
+    <div className="flex items-center">
+      {[...Array(5)].map((_, i) => (
+        <Star
+          key={i}
+          className={`w-4 h-4 ${
+            i < rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'
+          }`}
+        />
+      ))}
+    </div>
+  );
+};
 
 export default function ProductPage({ params }: { params: { id: string } }) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -47,7 +64,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
   
   if (product === undefined) {
     return (
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-5xl mx-auto space-y-12">
             <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
                 <div className="flex flex-col justify-center space-y-6">
                     <div>
@@ -61,6 +78,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                     </div>
                 </div>
             </div>
+            <Skeleton className="h-64 w-full" />
         </div>
     );
   }
@@ -71,7 +89,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
   return (
     <>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-5xl mx-auto space-y-12">
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
           <div className="flex flex-col justify-center space-y-6">
             <div>
@@ -104,6 +122,42 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             </div>
           </div>
         </div>
+
+        <section id="reviews">
+          <h2 className="text-3xl font-bold mb-6">User Reviews</h2>
+          <Card>
+            <CardContent className="p-0">
+              <div className="space-y-6">
+                {product.reviews.length > 0 ? (
+                  product.reviews.map((review, index) => (
+                    <div key={review.id}>
+                      <div className="p-6">
+                        <div className="flex items-start gap-4">
+                          <Avatar>
+                            <AvatarImage src={review.avatarUrl} alt={review.username} />
+                            <AvatarFallback>{review.username.charAt(0)}</AvatarFallback>
+                          </Avatar>
+                          <div className="w-full">
+                            <div className="flex items-center justify-between">
+                              <p className="font-semibold">{review.username}</p>
+                              <StarRating rating={review.rating} />
+                            </div>
+                            <p className="mt-2 text-muted-foreground">{review.comment}</p>
+                          </div>
+                        </div>
+                      </div>
+                      {index < product.reviews.length - 1 && <Separator />}
+                    </div>
+                  ))
+                ) : (
+                  <div className="p-6 text-center text-muted-foreground">
+                    No reviews yet. Be the first to leave a review!
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        </section>
       </div>
 
       <Dialog open={isDialogOpen} onOpenChange={(open) => {
