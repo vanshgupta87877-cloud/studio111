@@ -12,7 +12,7 @@
         },
         "googleId": {
           "type": "string",
-          "description": "The user's Google ID from Google Authentication."
+          "description": "The user's Google ID. Used for authentication purposes."
         },
         "email": {
           "type": "string",
@@ -21,7 +21,7 @@
         },
         "username": {
           "type": "string",
-          "description": "The user's username."
+          "description": "The user's display name."
         },
         "registrationDate": {
           "type": "string",
@@ -41,7 +41,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Product",
       "type": "object",
-      "description": "Represents a digital product available for purchase, such as a Free Fire proxy server file.",
+      "description": "Represents a digital product (Free Fire proxy server file/folder) available for purchase.",
       "properties": {
         "id": {
           "type": "string",
@@ -61,7 +61,7 @@
         },
         "fileUrl": {
           "type": "string",
-          "description": "URL where the product file can be downloaded.",
+          "description": "URL where the product file is located.",
           "format": "uri"
         }
       },
@@ -73,92 +73,103 @@
         "fileUrl"
       ]
     },
-    "Purchase": {
+    "License": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Purchase",
+      "title": "License",
       "type": "object",
-      "description": "Represents a purchase transaction made by a user.",
+      "description": "Represents a license key for a purchased product.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the Purchase entity."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N Purchase)"
+          "description": "Unique identifier for the License entity."
         },
         "productId": {
           "type": "string",
-          "description": "Reference to Product. (Relationship: Product 1:N Purchase)"
+          "description": "Reference to Product. (Relationship: Product 1:N License)"
         },
-        "purchaseDate": {
+        "userId": {
           "type": "string",
-          "description": "The date and time of the purchase.",
+          "description": "Reference to User. (Relationship: User 1:N License)"
+        },
+        "licenseKey": {
+          "type": "string",
+          "description": "The actual license key."
+        },
+        "activationCount": {
+          "type": "number",
+          "description": "The number of times the license has been activated."
+        },
+        "maxActivations": {
+          "type": "number",
+          "description": "The maximum number of times the license can be activated."
+        },
+        "expiryDate": {
+          "type": "string",
+          "description": "The date and time the license expires.",
           "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "productId",
+        "userId",
+        "licenseKey",
+        "activationCount",
+        "maxActivations",
+        "expiryDate"
+      ]
+    },
+    "Transaction": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Transaction",
+      "type": "object",
+      "description": "Represents a financial transaction for a product purchase.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Transaction entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Transaction)"
+        },
+        "productId": {
+          "type": "string",
+          "description": "Reference to Product. (Relationship: Product 1:N Transaction)"
+        },
+        "transactionDate": {
+          "type": "string",
+          "description": "The date and time of the transaction.",
+          "format": "date-time"
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount of the transaction."
         },
         "paymentMethod": {
           "type": "string",
-          "description": "The method of payment used for the purchase (e.g., UPI, Bank Transfer)."
+          "description": "The method of payment used (UPI, bank transfer)."
         },
-        "transactionId": {
+        "status": {
           "type": "string",
-          "description": "The transaction ID provided by the payment gateway or bank."
+          "description": "The status of the transaction (e.g., pending, completed, failed)."
         }
       },
       "required": [
         "id",
         "userId",
         "productId",
-        "purchaseDate",
+        "transactionDate",
+        "amount",
         "paymentMethod",
-        "transactionId"
-      ]
-    },
-    "LicenseKey": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "LicenseKey",
-      "type": "object",
-      "description": "Represents a license key associated with a purchased product.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the LicenseKey entity."
-        },
-        "purchaseId": {
-          "type": "string",
-          "description": "Reference to Purchase. (Relationship: Purchase 1:N LicenseKey)"
-        },
-        "key": {
-          "type": "string",
-          "description": "The actual license key."
-        },
-        "issueDate": {
-          "type": "string",
-          "description": "The date and time the license key was issued.",
-          "format": "date-time"
-        },
-        "expiryDate": {
-          "type": "string",
-          "description": "The date and time the license key expires.  If null, the key does not expire.",
-          "format": "date-time"
-        },
-        "maxActivations": {
-          "type": "number",
-          "description": "The maximum number of times the license key can be activated."
-        }
-      },
-      "required": [
-        "id",
-        "purchaseId",
-        "key",
-        "issueDate",
-        "maxActivations"
+        "status"
       ]
     }
   },
   "auth": {
     "providers": [
-      "google.com"
+      "password",
+      "anonymous"
     ]
   },
   "firestore": {
@@ -170,11 +181,11 @@
           "schema": {
             "$ref": "#/backend/entities/User"
           },
-          "description": "Stores user profile data.  The userId parameter is the Firebase Auth UID.",
+          "description": "Stores user data. Uses path-based ownership for private user data.",
           "params": [
             {
               "name": "userId",
-              "description": "The Firebase Auth UID of the user."
+              "description": "The unique identifier of the user."
             }
           ]
         }
@@ -186,60 +197,56 @@
           "schema": {
             "$ref": "#/backend/entities/Product"
           },
-          "description": "Stores product catalog information.",
+          "description": "Stores product information.",
           "params": [
             {
               "name": "productId",
-              "description": "Unique identifier for the product."
+              "description": "The unique identifier of the product."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/purchases/{purchaseId}",
+        "path": "/users/{userId}/licenses/{licenseId}",
         "definition": {
-          "entityName": "Purchase",
+          "entityName": "License",
           "schema": {
-            "$ref": "#/backend/entities/Purchase"
+            "$ref": "#/backend/entities/License"
           },
-          "description": "Stores purchase transaction data for each user. Includes denormalized 'productId' for authorization independence.",
+          "description": "Stores license information for each user. Includes denormalized 'userId' for authorization independence.",
           "params": [
             {
               "name": "userId",
-              "description": "The Firebase Auth UID of the user who made the purchase."
+              "description": "The unique identifier of the user."
             },
             {
-              "name": "purchaseId",
-              "description": "Unique identifier for the purchase."
+              "name": "licenseId",
+              "description": "The unique identifier of the license."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/purchases/{purchaseId}/licenseKeys/{licenseKeyId}",
+        "path": "/users/{userId}/transactions/{transactionId}",
         "definition": {
-          "entityName": "LicenseKey",
+          "entityName": "Transaction",
           "schema": {
-            "$ref": "#/backend/entities/LicenseKey"
+            "$ref": "#/backend/entities/Transaction"
           },
-          "description": "Stores license keys associated with a purchase. This allows retrieval of license keys from the purchase and enforces ownership. The purchaseId links back to the parent purchase.",
+          "description": "Stores transaction information for each user. Includes denormalized 'userId' for authorization independence.",
           "params": [
             {
               "name": "userId",
-              "description": "The Firebase Auth UID of the user who owns the license key (through the purchase)."
+              "description": "The unique identifier of the user."
             },
             {
-              "name": "purchaseId",
-              "description": "The unique identifier of the purchase associated with the license key."
-            },
-            {
-              "name": "licenseKeyId",
-              "description": "Unique identifier for the license key."
+              "name": "transactionId",
+              "description": "The unique identifier of the transaction."
             }
           ]
         }
       }
     ],
-    "reasoning": "The Firestore structure is designed to be secure, scalable, and easily debuggable, adhering to the core principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters).  \n\nAuthorization Independence is achieved through denormalization. Specifically, any information needed for authorization within a subcollection that relies on the parent collection is copied into the documents of the subcollection. This avoids the use of `get()` calls in security rules, which are detrimental to atomic operations and debuggability.  For example, purchase documents are stored under user documents to enforce ownership but also include the productId.\n\nStructural Segregation ensures that each collection has a homogeneous security posture. Data with different access requirements are stored in separate collections. This simplifies security rules by moving complexity from logic to the structure of the database.  For example, user profiles and product catalogs are in separate collections.\n\nAccess Modeling uses consistent patterns for authorization. User-owned data is stored under the `/users/{userId}` path, providing straightforward ownership-based access control. Collaborative data, if present, would use a membership map (`members: {uid1: 'role', uid2: 'role'}`) for managing access, but it is not explicitly present in the current design.\n\nTo support the QAPs principle and secure `list` operations, data with different access requirements (e.g., public vs. private) are stored in separate collections. This prevents the need to filter based on document content within the rules, which is an anti-pattern.\n\nThis structure implicitly supports invariants such as ownership and timestamps by the path-based ownership and server-side timestamping of document creation and updates."
+    "reasoning": "The Firestore structure is designed to provide a secure and scalable e-commerce platform for digital products (Free Fire proxy server files/folders). User data, product information, licenses, and transaction records are organized into separate collections, with clear ownership and relationships defined to simplify security rules and ensure data integrity.\n\n**Authorization Independence:**\n\n*   Licenses and Transactions collections include the `userId` field. This denormalization is critical. It allows us to verify ownership in security rules for these collections WITHOUT needing to perform a `get()` operation to the `/users/{userId}` document. This allows atomic creation and modification of licenses and transactions.\n\n**QAPs (Rules are not Filters):**\n\n*   The use of path-based ownership for user-specific data (/users/{userId}/licenses, /users/{userId}/transactions) enables secure `list` operations. Rules can easily filter based on `request.auth.uid == userId` without requiring complex filtering logic within the rules themselves.\n*   The segregation of data into separate collections based on entity type (users, products, licenses, transactions) ensures that each collection has a homogeneous security posture. This simplifies rules and avoids mixing data with different access requirements in the same collection."
   }
 }
