@@ -21,7 +21,7 @@ export const products: Product[] = [
     iconUrl: 'https://picsum.photos/seed/1/100/100',
     version: '2.4.1',
     updatedAt: 'Updated at Sep 27, 2025',
-    rating: 4,
+    rating: 3,
   },
   {
     id: 'prod_002',
@@ -32,7 +32,7 @@ export const products: Product[] = [
     iconUrl: 'https://picsum.photos/seed/2/100/100',
     version: '2.4.1',
     updatedAt: 'Updated at Sep 27, 2025',
-    rating: 5,
+    rating: 3,
   },
   {
     id: 'prod_003',
@@ -43,7 +43,7 @@ export const products: Product[] = [
     iconUrl: 'https://picsum.photos/seed/3/100/100',
     version: '2.4.1',
     updatedAt: 'Updated at Sep 27, 2025',
-    rating: 4,
+    rating: 3,
   },
   {
     id: 'prod_004',
@@ -54,6 +54,6 @@ export const products: Product[] = [
     iconUrl: 'https://picsum.photos/seed/4/100/100',
     version: '2.4.1',
     updatedAt: 'Updated at Sep 27, 2025',
-    rating: 5,
+    rating: 3,
   },
 ];
