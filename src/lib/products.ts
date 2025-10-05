@@ -36,7 +36,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_003',
-    name: 'Velocity-Core Proxy Files',
+    name: 'FreeFire Advanced Server Apk',
     description: 'Designed for pure speed. The Velocity-Core files strip away all non-essential data processing to provide the fastest possible routing for your game traffic.',
     price: 0,
     imageUrl: 'https://picsum.photos/seed/3/600/300',
