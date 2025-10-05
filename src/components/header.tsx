@@ -22,10 +22,10 @@ export default function Header() {
               Products
             </Link>
             <Link
-              href="/dashboard"
+              href="/reviews"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
-              Dashboard
+              Reviews
             </Link>
           </nav>
         </div>
