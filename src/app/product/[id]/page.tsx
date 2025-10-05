@@ -111,7 +111,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             <Button asChild size="lg" disabled={!isSubscribed} variant="secondary">
               <Link href="https://t.me/+OSdxXt2WVgJlMTdl" target="_blank">
                 <Download className="mr-2" />
-                Download on Telegram
+                Only Download
               </Link>
             </Button>
           </div>
