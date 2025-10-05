@@ -8,7 +8,7 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { z } from 'zod';
 
 const ComplaintInputSchema = z.object({
   userEmail: z.string().email().describe('The email of the user submitting the complaint.'),
@@ -40,10 +40,13 @@ const submitComplaintFlow = ai.defineFlow(
 
     // In a real application, you would integrate with an email service (e.g., SendGrid, Mailgun)
     // or a ticketing system (e.g., Zendesk, Jira) to forward the complaint.
-    // Since we cannot send emails directly from here, we will simulate the process.
-    
     // This is where you would call your email sending service.
-    // e.g., await emailService.send({ to: 'admin@proxystore.com', subject: 'New Complaint', body: ... });
+    // Example:
+    // await emailService.send({ 
+    //   to: 'vanshgupta87877@gmail.com', 
+    //   subject: `New Complaint from ${input.userName}`, 
+    //   body: `User Email: ${input.userEmail}\n\nComplaint:\n${input.complaint}`
+    // });
 
     const complaintId = `complaint-${Date.now()}`;
 
