@@ -26,7 +26,7 @@ export default function Home() {
 
       <section className="mb-12">
         <Image
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmTtw11P4eh4yRKmN0WnFcXwzQEiDYW11zuw&s"
+          src="https://media.sportstiger.com/media/vip-proxy-server-free-fire-download-is-it-really-safe-or-a-risky-trap-sportstiger-1758438529382-large.webp"
           alt="Free Fire Proxy Server"
           width={1200}
           height={675}
