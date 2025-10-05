@@ -26,7 +26,7 @@ export default function Home() {
 
       <section className="mb-12">
         <Image
-          src="https://storage.googleapis.com/stabl-agent-test-images/free-fire-proxy.png"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmTtw11P4eh4yRKmN0WnFcXwzQEiDYW11zuw&s"
           alt="Free Fire Proxy Server"
           width={1200}
           height={675}
