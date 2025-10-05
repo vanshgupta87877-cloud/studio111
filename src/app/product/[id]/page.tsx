@@ -1,10 +1,9 @@
 
-
 'use client';
 
 import { useState, useEffect } from 'react';
 import { products, type Product } from '@/lib/products';
-import { notFound } from 'next/navigation';
+import { notFound, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -14,21 +13,110 @@ import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
+import { useUser } from '@/firebase';
+import { Textarea } from '@/components/ui/textarea';
 
-const StarRating = ({ rating }: { rating: number }) => {
+const StarRating = ({ rating, onRatingChange, interactive = false }: { rating: number; onRatingChange?: (rating: number) => void; interactive?: boolean }) => {
+  const [hoverRating, setHoverRating] = useState(0);
+
   return (
     <div className="flex items-center">
-      {[...Array(5)].map((_, i) => (
-        <Star
-          key={i}
-          className={`w-4 h-4 ${
-            i < rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'
-          }`}
-        />
-      ))}
+      {[...Array(5)].map((_, i) => {
+        const ratingValue = i + 1;
+        return (
+          <Star
+            key={i}
+            className={`w-4 h-4 cursor-pointer ${
+              interactive
+                ? ratingValue <= (hoverRating || rating)
+                  ? 'text-yellow-400 fill-yellow-400'
+                  : 'text-gray-300'
+                : i < rating
+                ? 'text-yellow-400 fill-yellow-400'
+                : 'text-gray-300'
+            }`}
+            onClick={() => onRatingChange?.(ratingValue)}
+            onMouseEnter={() => interactive && setHoverRating(ratingValue)}
+            onMouseLeave={() => interactive && setHoverRating(0)}
+          />
+        );
+      })}
     </div>
   );
 };
+
+const ReviewForm = ({ productId }: { productId: string }) => {
+  const { user } = useUser();
+  const router = useRouter();
+  const { toast } = useToast();
+  const [rating, setRating] = useState(0);
+  const [comment, setComment] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  if (!user) {
+    return (
+      <div className="text-center text-muted-foreground p-4 border rounded-lg">
+        <p>You must be logged in to leave a review.</p>
+        <Button variant="link" className="px-0" onClick={() => router.push('/sign-up')}>
+          Log in or Sign up
+        </Button>
+      </div>
+    );
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (rating === 0 || comment.trim() === '') {
+      toast({
+        title: 'Incomplete Review',
+        description: 'Please provide a rating and a comment.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    // In a real application, you would save this to your database.
+    // For now, we'll just simulate a delay and show a success message.
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    
+    toast({
+      title: 'Review Submitted',
+      description: 'Thank you for your feedback!',
+    });
+
+    setRating(0);
+    setComment('');
+    setIsSubmitting(false);
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Write a Review</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="flex items-center gap-2">
+            <span className="text-sm font-medium">Your Rating:</span>
+            <StarRating rating={rating} onRatingChange={setRating} interactive />
+          </div>
+          <Textarea
+            placeholder="Share your thoughts about this product..."
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            rows={4}
+            disabled={isSubmitting}
+          />
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Submitting...' : 'Submit Review'}
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
+};
+
 
 export default function ProductPage({ params }: { params: { id: string } }) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -125,38 +213,41 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
         <section id="reviews">
           <h2 className="text-3xl font-bold mb-6">User Reviews</h2>
-          <Card>
-            <CardContent className="p-0">
-              <div className="space-y-6">
-                {product.reviews.length > 0 ? (
-                  product.reviews.map((review, index) => (
-                    <div key={review.id}>
-                      <div className="p-6">
-                        <div className="flex items-start gap-4">
-                          <Avatar>
-                            <AvatarImage src={review.avatarUrl} alt={review.username} />
-                            <AvatarFallback>{review.username.charAt(0)}</AvatarFallback>
-                          </Avatar>
-                          <div className="w-full">
-                            <div className="flex items-center justify-between">
-                              <p className="font-semibold">{review.username}</p>
-                              <StarRating rating={review.rating} />
+          <div className="space-y-8">
+            <Card>
+              <CardContent className="p-0">
+                <div className="space-y-6">
+                  {product.reviews.length > 0 ? (
+                    product.reviews.map((review, index) => (
+                      <div key={review.id}>
+                        <div className="p-6">
+                          <div className="flex items-start gap-4">
+                            <Avatar>
+                              <AvatarImage src={review.avatarUrl} alt={review.username} />
+                              <AvatarFallback>{review.username.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div className="w-full">
+                              <div className="flex items-center justify-between">
+                                <p className="font-semibold">{review.username}</p>
+                                <StarRating rating={review.rating} />
+                              </div>
+                              <p className="mt-2 text-muted-foreground">{review.comment}</p>
                             </div>
-                            <p className="mt-2 text-muted-foreground">{review.comment}</p>
                           </div>
                         </div>
+                        {index < product.reviews.length - 1 && <Separator />}
                       </div>
-                      {index < product.reviews.length - 1 && <Separator />}
+                    ))
+                  ) : (
+                    <div className="p-6 text-center text-muted-foreground">
+                      No reviews yet. Be the first to leave a review!
                     </div>
-                  ))
-                ) : (
-                  <div className="p-6 text-center text-muted-foreground">
-                    No reviews yet. Be the first to leave a review!
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+            <ReviewForm productId={product.id} />
+          </div>
         </section>
       </div>
 
@@ -203,3 +294,5 @@ export default function ProductPage({ params }: { params: { id: string } }) {
     </>
   );
 }
+
+    
