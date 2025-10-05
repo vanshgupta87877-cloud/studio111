@@ -4,6 +4,11 @@ export type Product = {
   name: string;
   description: string;
   price: number;
+  imageUrl: string;
+  iconUrl: string;
+  version: string;
+  updatedAt: string;
+  rating: number;
 };
 
 export const products: Product[] = [
@@ -12,23 +17,43 @@ export const products: Product[] = [
     name: 'Quantum-Flux Proxy Server',
     description: 'Ultra-low latency proxy server files optimized for Free Fire. Experience unparalleled speed and stability with our Quantum-Flux technology, giving you the competitive edge.',
     price: 0,
+    imageUrl: 'https://picsum.photos/seed/1/600/300',
+    iconUrl: 'https://picsum.photos/seed/1/100/100',
+    version: '2.4.1',
+    updatedAt: 'Updated at Sep 27, 2025',
+    rating: 4,
   },
   {
     id: 'prod_002',
     name: 'Ghost-Node Secure Folder',
     description: 'A complete folder package with our Ghost-Node protocol. Ensures your connection is untraceable and fully encrypted, protecting you from network-level threats.',
     price: 0,
+    imageUrl: 'https://picsum.photos/seed/2/600/300',
+    iconUrl: 'https://picsum.photos/seed/2/100/100',
+    version: '2.4.1',
+    updatedAt: 'Updated at Sep 27, 2025',
+    rating: 5,
   },
   {
     id: 'prod_003',
     name: 'Velocity-Core Proxy Files',
     description: 'Designed for pure speed. The Velocity-Core files strip away all non-essential data processing to provide the fastest possible routing for your game traffic.',
     price: 0,
+    imageUrl: 'https://picsum.photos/seed/3/600/300',
+    iconUrl: 'https://picsum.photos/seed/3/100/100',
+    version: '2.4.1',
+    updatedAt: 'Updated at Sep 27, 2025',
+    rating: 4,
   },
   {
     id: 'prod_004',
     name: 'Sentinel-Shield Proxy Pack',
     description: 'A comprehensive security and performance package. Sentinel-Shield offers top-tier DDoS protection combined with low-latency routing for a secure and smooth gaming session.',
     price: 0,
+    imageUrl: 'https://picsum.photos/seed/4/600/300',
+    iconUrl: 'https://picsum.photos/seed/4/100/100',
+    version: '2.4.1',
+    updatedAt: 'Updated at Sep 27, 2025',
+    rating: 5,
   },
 ];
