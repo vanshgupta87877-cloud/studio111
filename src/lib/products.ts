@@ -25,7 +25,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_002',
-    name: 'Ghost-Node Secure Folder',
+    name: 'Extreme Hacker',
     description: 'A complete folder package with our Ghost-Node protocol. Ensures your connection is untraceable and fully encrypted, protecting you from network-level threats.',
     price: 0,
     imageUrl: 'https://picsum.photos/seed/2/600/300',
@@ -57,4 +57,3 @@ export const products: Product[] = [
     rating: 3,
   },
 ];
-
