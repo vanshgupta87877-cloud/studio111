@@ -51,7 +51,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_004',
-    name: 'Sentinel-Shield Proxy Pack',
+    name: 'Flying Mode FF Ob 42 update',
     description: 'A comprehensive security and performance package. Sentinel-Shield offers top-tier DDoS protection combined with low-latency routing for a secure and smooth gaming session.',
     price: 0,
     imageUrl: 'https://picsum.photos/seed/4/600/300',

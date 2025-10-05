@@ -18,7 +18,7 @@ const purchasedProducts = [
   },
   {
     id: 'prod_004',
-    name: 'Sentinel-Shield Proxy Pack',
+    name: 'Flying Mode FF Ob 42 update',
   }
 ];
 
