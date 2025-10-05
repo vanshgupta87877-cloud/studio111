@@ -111,7 +111,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
               </Button>
             ) : (
               <Button asChild size="lg">
-                <Link href="https://t.me/yourchannel" target="_blank">
+                <Link href="https://t.me/+OSdxXt2WVgJlMTdl" target="_blank">
                   <Download className="mr-2" />
                   Download on Telegram
                 </Link>
