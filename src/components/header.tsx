@@ -27,12 +27,6 @@ export default function Header() {
             >
               Dashboard
             </Link>
-            <Link
-              href="/recover-license"
-              className="transition-colors hover:text-foreground/80 text-foreground/60"
-            >
-              Recover Key
-            </Link>
           </nav>
         </div>
         <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">

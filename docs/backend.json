@@ -73,52 +73,6 @@
         "fileUrl"
       ]
     },
-    "License": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "License",
-      "type": "object",
-      "description": "Represents a license key for a purchased product.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the License entity."
-        },
-        "productId": {
-          "type": "string",
-          "description": "Reference to Product. (Relationship: Product 1:N License)"
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N License)"
-        },
-        "licenseKey": {
-          "type": "string",
-          "description": "The actual license key."
-        },
-        "activationCount": {
-          "type": "number",
-          "description": "The number of times the license has been activated."
-        },
-        "maxActivations": {
-          "type": "number",
-          "description": "The maximum number of times the license can be activated."
-        },
-        "expiryDate": {
-          "type": "string",
-          "description": "The date and time the license expires.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "productId",
-        "userId",
-        "licenseKey",
-        "activationCount",
-        "maxActivations",
-        "expiryDate"
-      ]
-    },
     "Transaction": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Transaction",
@@ -207,26 +161,6 @@
         }
       },
       {
-        "path": "/users/{userId}/licenses/{licenseId}",
-        "definition": {
-          "entityName": "License",
-          "schema": {
-            "$ref": "#/backend/entities/License"
-          },
-          "description": "Stores license information for each user. Includes denormalized 'userId' for authorization independence.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            },
-            {
-              "name": "licenseId",
-              "description": "The unique identifier of the license."
-            }
-          ]
-        }
-      },
-      {
         "path": "/users/{userId}/transactions/{transactionId}",
         "definition": {
           "entityName": "Transaction",
@@ -247,6 +181,6 @@
         }
       }
     ],
-    "reasoning": "The Firestore structure is designed to provide a secure and scalable e-commerce platform for digital products (Free Fire proxy server files/folders). User data, product information, licenses, and transaction records are organized into separate collections, with clear ownership and relationships defined to simplify security rules and ensure data integrity.\n\n**Authorization Independence:**\n\n*   Licenses and Transactions collections include the `userId` field. This denormalization is critical. It allows us to verify ownership in security rules for these collections WITHOUT needing to perform a `get()` operation to the `/users/{userId}` document. This allows atomic creation and modification of licenses and transactions.\n\n**QAPs (Rules are not Filters):**\n\n*   The use of path-based ownership for user-specific data (/users/{userId}/licenses, /users/{userId}/transactions) enables secure `list` operations. Rules can easily filter based on `request.auth.uid == userId` without requiring complex filtering logic within the rules themselves.\n*   The segregation of data into separate collections based on entity type (users, products, licenses, transactions) ensures that each collection has a homogeneous security posture. This simplifies rules and avoids mixing data with different access requirements in the same collection."
+    "reasoning": "The Firestore structure is designed to provide a secure and scalable e-commerce platform for digital products (Free Fire proxy server files/folders). User data, product information, and transaction records are organized into separate collections, with clear ownership and relationships defined to simplify security rules and ensure data integrity.\n\n**Authorization Independence:**\n\n*   The Transactions collection includes the `userId` field. This denormalization is critical. It allows us to verify ownership in security rules for this collection WITHOUT needing to perform a `get()` operation to the `/users/{userId}` document. This allows atomic creation and modification of transactions.\n\n**QAPs (Rules are not Filters):**\n\n*   The use of path-based ownership for user-specific data (/users/{userId}/transactions) enables secure `list` operations. Rules can easily filter based on `request.auth.uid == userId` without requiring complex filtering logic within the rules themselves.\n*   The segregation of data into separate collections based on entity type (users, products, transactions) ensures that each collection has a homogeneous security posture. This simplifies rules and avoids mixing data with different access requirements in the same collection."
   }
 }
