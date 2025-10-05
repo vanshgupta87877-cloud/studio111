@@ -7,7 +7,7 @@ import { notFound, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ShieldCheck, Zap, GaugeCircle, Download, Youtube, Star } from 'lucide-react';
+import { ShieldCheck, Zap, GaugeCircle, Download, Youtube, Star, User } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -26,14 +26,14 @@ const StarRating = ({ rating, onRatingChange, interactive = false }: { rating: n
         return (
           <Star
             key={i}
-            className={`w-4 h-4 cursor-pointer ${
+            className={`w-5 h-5 cursor-pointer transition-colors ${
               interactive
                 ? ratingValue <= (hoverRating || rating)
                   ? 'text-yellow-400 fill-yellow-400'
-                  : 'text-gray-300'
+                  : 'text-gray-500 hover:text-yellow-300'
                 : i < rating
                 ? 'text-yellow-400 fill-yellow-400'
-                : 'text-gray-300'
+                : 'text-muted-foreground/30'
             }`}
             onClick={() => onRatingChange?.(ratingValue)}
             onMouseEnter={() => interactive && setHoverRating(ratingValue)}
@@ -55,9 +55,9 @@ const ReviewForm = ({ productId }: { productId: string }) => {
 
   if (!user) {
     return (
-      <div className="text-center text-muted-foreground p-4 border rounded-lg">
+      <div className="text-center text-muted-foreground p-6 border rounded-lg bg-card">
         <p>You must be logged in to leave a review.</p>
-        <Button variant="link" className="px-0" onClick={() => router.push('/sign-up')}>
+        <Button variant="link" className="px-0 text-primary" onClick={() => router.push('/sign-up')}>
           Log in or Sign up
         </Button>
       </div>
@@ -66,10 +66,18 @@ const ReviewForm = ({ productId }: { productId: string }) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (rating === 0 || comment.trim() === '') {
+    if (rating === 0) {
       toast({
-        title: 'Incomplete Review',
-        description: 'Please provide a rating and a comment.',
+        title: 'Rating Required',
+        description: 'Please select a star rating.',
+        variant: 'destructive',
+      });
+      return;
+    }
+     if (comment.trim() === '') {
+      toast({
+        title: 'Comment Required',
+        description: 'Please share your thoughts in the comment.',
         variant: 'destructive',
       });
       return;
@@ -77,7 +85,6 @@ const ReviewForm = ({ productId }: { productId: string }) => {
 
     setIsSubmitting(true);
     // In a real application, you would save this to your database.
-    // For now, we'll just simulate a delay and show a success message.
     await new Promise((resolve) => setTimeout(resolve, 1000));
     
     toast({
@@ -97,9 +104,16 @@ const ReviewForm = ({ productId }: { productId: string }) => {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-medium">Your Rating:</span>
-            <StarRating rating={rating} onRatingChange={setRating} interactive />
+          <div className="flex items-center gap-4">
+             <Avatar>
+              <AvatarFallback>
+                {user.displayName?.charAt(0).toUpperCase() ?? <User />}
+              </AvatarFallback>
+            </Avatar>
+            <div className='flex items-center gap-2'>
+              <span className="text-sm font-medium">Your Rating:</span>
+              <StarRating rating={rating} onRatingChange={setRating} interactive />
+            </div>
           </div>
           <Textarea
             placeholder="Share your thoughts about this product..."
@@ -134,10 +148,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
   };
 
   const handleSubscribeClick = () => {
-    // In a real scenario, you might want to verify the subscription.
-    // For now, we'll just assume they subscribed.
     setIsSubscribed(true);
-    // The link will open in a new tab, so we don't need to do anything else here.
   };
 
   const handleDownloadClick = () => {
@@ -154,6 +165,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
     return (
         <div className="max-w-5xl mx-auto space-y-12">
             <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+                <Skeleton className="aspect-video w-full rounded-xl" />
                 <div className="flex flex-col justify-center space-y-6">
                     <div>
                         <Skeleton className="h-10 w-3/4 mb-4" />
@@ -177,8 +189,11 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
   return (
     <>
-      <div className="max-w-5xl mx-auto space-y-12">
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+      <div className="max-w-5xl mx-auto space-y-16">
+        <div className="grid md:grid-cols-2 gap-12">
+           <div className="flex items-center justify-center bg-card rounded-xl border p-4">
+              <p className="text-muted-foreground">Product Image Placeholder</p>
+           </div>
           <div className="flex flex-col justify-center space-y-6">
             <div>
               <h1 className="text-4xl font-extrabold tracking-tight font-headline">{product.name}</h1>
@@ -186,16 +201,16 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             </div>
 
             <Card className="bg-card/50">
-              <CardContent className="p-4 grid grid-cols-3 gap-4 text-center">
-                  <div className="flex flex-col items-center gap-1">
+              <CardContent className="p-6 grid grid-cols-3 gap-4 text-center">
+                  <div className="flex flex-col items-center gap-2">
                       <Zap className="w-8 h-8 text-primary"/>
                       <span className="text-sm font-medium">Low Latency</span>
                   </div>
-                  <div className="flex flex-col items-center gap-1">
+                  <div className="flex flex-col items-center gap-2">
                       <ShieldCheck className="w-8 h-8 text-primary"/>
                       <span className="text-sm font-medium">Secure</span>
                   </div>
-                  <div className="flex flex-col items-center gap-1">
+                  <div className="flex flex-col items-center gap-2">
                       <GaugeCircle className="w-8 h-8 text-primary"/>
                       <span className="text-sm font-medium">High Speed</span>
                   </div>
@@ -205,6 +220,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             <div className="flex items-center justify-between">
               <p className="text-4xl font-bold text-primary">{product.price > 0 ? `$${product.price}` : 'Free'}</p>
               <Button size="lg" onClick={handlePurchaseClick}>
+                <Download className="mr-2" />
                 {product.price > 0 ? 'Purchase Now' : 'Get Now'}
               </Button>
             </div>
@@ -253,7 +269,6 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
       <Dialog open={isDialogOpen} onOpenChange={(open) => {
         setIsDialogOpen(open);
-        // Reset state when dialog is closed
         if (!open) {
           setIsSubscribed(false);
         }
@@ -269,23 +284,23 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             </DialogDescription>
           </DialogHeader>
           <div className="mt-4 flex flex-col gap-4">
-            <Button asChild size="lg" onClick={handleSubscribeClick}>
+            <Button asChild size="lg" onClick={handleSubscribeClick} variant="destructive">
               <Link href="https://www.youtube.com/@Panel_007" target="_blank">
                 <Youtube className="mr-2" />
-                Subscribe Now
+                Subscribe on YouTube
               </Link>
             </Button>
             {isSubscribed ? (
-                <Button asChild size="lg" variant="secondary">
+                <Button asChild size="lg" variant="default">
                   <Link href="https://t.me/+OSdxXt2WVgJlMTdl" target="_blank">
                     <Download className="mr-2" />
-                    Download
+                    Download on Telegram
                   </Link>
                 </Button>
             ) : (
               <Button size="lg" variant="secondary" onClick={handleDownloadClick}>
                 <Download className="mr-2" />
-                Download
+                Download on Telegram
               </Button>
             )}
           </div>
@@ -294,5 +309,3 @@ export default function ProductPage({ params }: { params: { id: string } }) {
     </>
   );
 }
-
-    
