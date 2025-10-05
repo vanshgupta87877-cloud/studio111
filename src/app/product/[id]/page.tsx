@@ -88,9 +88,9 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             </Card>
 
             <div className="flex items-center justify-between">
-              <p className="text-4xl font-bold text-primary">${product.price}</p>
+              <p className="text-4xl font-bold text-primary">{product.price > 0 ? `$${product.price}` : 'Free'}</p>
               <Button size="lg" onClick={handlePurchaseClick}>
-                Purchase Now
+                {product.price > 0 ? 'Purchase Now' : 'Get Now'}
               </Button>
             </div>
           </div>

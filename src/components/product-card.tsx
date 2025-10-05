@@ -34,7 +34,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <p className="text-muted-foreground line-clamp-3">{product.description}</p>
       </CardContent>
       <CardFooter className="p-6 pt-0 flex justify-between items-center">
-        <p className="text-2xl font-bold text-primary">${product.price}</p>
+        <p className="text-2xl font-bold text-primary">{product.price > 0 ? `$${product.price}` : 'Free'}</p>
         <Button asChild>
           <Link href={`/product/${product.id}`}>
             Details <ArrowRight className="ml-2 h-4 w-4" />
