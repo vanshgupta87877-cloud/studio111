@@ -7,8 +7,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { User as UserIcon, Loader2, Upload } from 'lucide-react';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { User as UserIcon, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { submitComplaint } from '@/ai/flows/submit-complaint-flow';
 
@@ -82,15 +82,6 @@ export default function ProfilePage() {
     }
   };
 
-
-  const handleProfilePictureUpload = () => {
-    // This would trigger a file input and upload to Firebase Storage in a real app.
-    toast({
-      title: 'Feature not implemented',
-      description: 'Profile picture uploads are coming soon!',
-    });
-  };
-
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div className="text-center">
@@ -101,20 +92,15 @@ export default function ProfilePage() {
       <Card>
         <CardHeader>
           <CardTitle>Profile Details</CardTitle>
-          <CardDescription>Update your display name and profile picture.</CardDescription>
+          <CardDescription>Update your display name.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="flex items-center gap-4">
             <Avatar className="h-20 w-20">
-              <AvatarImage src={user.photoURL ?? ''} alt={user.displayName ?? 'User'} />
               <AvatarFallback>
                 <UserIcon className="h-10 w-10" />
               </AvatarFallback>
             </Avatar>
-            <Button variant="outline" onClick={handleProfilePictureUpload}>
-              <Upload className="mr-2" />
-              Upload Photo
-            </Button>
           </div>
           <div className="space-y-2">
             <label htmlFor="displayName" className="font-medium">Display Name</label>

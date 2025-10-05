@@ -4,8 +4,6 @@
 import { useState } from 'react';
 import { products } from '@/lib/products';
 import { notFound } from 'next/navigation';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
@@ -23,8 +21,6 @@ export default function ProductPage({ params }: { params: { id: string } }) {
   if (!product) {
     notFound();
   }
-
-  const placeholderImage = PlaceHolderImages.find(p => p.id === product.imageId);
 
   const handlePurchaseClick = () => {
     setIsDialogOpen(true);
@@ -51,19 +47,6 @@ export default function ProductPage({ params }: { params: { id: string } }) {
     <>
       <div className="max-w-5xl mx-auto">
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-          <Card className="overflow-hidden">
-            {placeholderImage && (
-              <Image
-                src={placeholderImage.imageUrl}
-                alt={placeholderImage.description}
-                data-ai-hint={placeholderImage.imageHint}
-                width={800}
-                height={600}
-                className="object-cover w-full h-full"
-              />
-            )}
-          </Card>
-          
           <div className="flex flex-col justify-center space-y-6">
             <div>
               <h1 className="text-4xl font-extrabold tracking-tight font-headline">{product.name}</h1>
@@ -116,7 +99,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
           </DialogHeader>
           <div className="mt-4 flex flex-col gap-4">
             <Button asChild size="lg" onClick={handleSubscribeClick}>
-              <Link href="https://www.youtube.com/@Panel_007" target="_blank">
+              <Link href="www.youtube.com/@Panel_007" target="_blank">
                 <Youtube className="mr-2" />
                 Subscribe Now
               </Link>
