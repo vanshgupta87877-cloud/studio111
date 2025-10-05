@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useUser } from '@/firebase';
@@ -13,7 +14,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 const purchasedProducts = [
   {
     id: 'prod_001',
-    name: 'Diwali lobby Update Plus',
+    name: 'Diwali lobby Update+',
   },
   {
     id: 'prod_004',
