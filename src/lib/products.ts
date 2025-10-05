@@ -9,6 +9,7 @@ export type Product = {
   version: string;
   updatedAt: string;
   rating: number;
+  views: number;
 };
 
 export const products: Product[] = [
@@ -22,6 +23,7 @@ export const products: Product[] = [
     version: '2.4.1',
     updatedAt: 'Updated at Sep 27, 2025',
     rating: 3,
+    views: 4000000,
   },
   {
     id: 'prod_002',
@@ -33,6 +35,7 @@ export const products: Product[] = [
     version: '2.4.1',
     updatedAt: 'Updated at Sep 27, 2025',
     rating: 3,
+    views: 3000000,
   },
   {
     id: 'prod_003',
@@ -44,6 +47,7 @@ export const products: Product[] = [
     version: '2.4.1',
     updatedAt: 'Updated at Sep 27, 2025',
     rating: 3,
+    views: 5000000,
   },
   {
     id: 'prod_004',
@@ -55,5 +59,6 @@ export const products: Product[] = [
     version: '2.4.1',
     updatedAt: 'Updated at Sep 27, 2025',
     rating: 3,
+    views: 2500000,
   },
 ];

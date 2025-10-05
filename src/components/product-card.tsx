@@ -51,6 +51,16 @@ export function ProductCard({ product }: ProductCardProps) {
     }
   };
 
+  const formatViews = (views: number) => {
+    if (views >= 1000000) {
+      return `${(views / 1000000).toFixed(1).replace(/\.0$/, '')}M`;
+    }
+    if (views >= 1000) {
+      return `${(views / 1000).toFixed(1).replace(/\.0$/, '')}K`;
+    }
+    return views;
+  };
+
   return (
     <>
       <Card className="group flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-primary/20">
@@ -62,7 +72,10 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
           <div className="mt-4 space-y-2">
               <p className="text-xs text-muted-foreground">{product.updatedAt}</p>
-              <StarRating rating={product.rating} />
+              <div className="flex items-center justify-between">
+                <StarRating rating={product.rating} />
+                <span className="text-sm text-muted-foreground">{formatViews(product.views)} views</span>
+              </div>
           </div>
         </CardContent>
         <CardFooter className="p-4 pt-0 flex-col gap-2">
