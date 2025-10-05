@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "Abstract network visualization",
+      "imageUrl": "https://images.unsplash.com/photo-1738082956213-aa554ba67bda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxuZXR3b3JrJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzU5NjQ5NDA2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "network abstract"
+    },
+    {
+      "id": "2",
+      "description": "Secure data center server racks",
+      "imageUrl": "https://images.unsplash.com/photo-1733810763720-4c83af0668ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzZXJ2ZXIlMjBzZWN1cml0eXxlbnwwfHx8fDE3NTk2ODA4MTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "server security"
+    },
+    {
+      "id": "3",
+      "description": "Futuristic high-speed data transfer",
+      "imageUrl": "https://images.unsplash.com/photo-1651672047716-d91cac8d1e7d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXRhJTIwc3BlZWR8ZW58MHx8fHwxNzU5NjgwODE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data speed"
+    },
+    {
+      "id": "4",
+      "description": "Digital shield security concept",
+      "imageUrl": "https://images.unsplash.com/photo-1649161804123-247fc2e818ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGlnaXRhbCUyMHNoaWVsZHxlbnwwfHx8fDE3NTk2ODA4MTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital shield"
+    }
+  ]
 }

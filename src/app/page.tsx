@@ -1,3 +1,26 @@
+import { products } from '@/lib/products';
+import { ProductCard } from '@/components/product-card';
+
 export default function Home() {
-  return <></>;
+  return (
+    <div className="space-y-12">
+      <section className="text-center py-12">
+        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-primary">
+          ProxyStore
+        </h1>
+        <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
+          The ultimate marketplace for high-performance Free Fire proxy files.
+        </p>
+      </section>
+
+      <section id="products">
+        <h2 className="text-3xl font-bold text-center mb-8">Our Products</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
 }
