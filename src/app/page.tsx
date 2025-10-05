@@ -2,7 +2,6 @@ import { products } from '@/lib/products';
 import { ProductCard } from '@/components/product-card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import Image from 'next/image';
 
 export default function Home() {
   return (
@@ -22,18 +21,6 @@ export default function Home() {
             <Link href="/sign-up">Sign Up Now</Link>
           </Button>
         </div>
-      </section>
-
-      <section className="mb-12">
-        <Image
-          src="https://media.sportstiger.com/media/vip-proxy-server-free-fire-download-is-it-really-safe-or-a-risky-trap-sportstiger-1758438529382-large.webp"
-          alt="Free Fire Proxy Server"
-          width={1200}
-          height={675}
-          className="rounded-lg shadow-lg mx-auto"
-          data-ai-hint="gaming poster"
-          priority
-        />
       </section>
 
       <section id="products">
