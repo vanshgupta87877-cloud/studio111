@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/header';
 import { Terminal } from 'lucide-react';
 import { FirebaseClientProvider } from '@/firebase';
+import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
   title: 'ProxyStore',
@@ -16,29 +17,36 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased min-h-screen flex flex-col">
-        <FirebaseClientProvider>
-          <Header />
-          <main className="flex-grow container mx-auto px-4 py-8">
-            {children}
-          </main>
-          <footer className="py-6 mt-12 bg-card border-t">
-            <div className="container mx-auto px-4 text-center text-muted-foreground">
-              <div className="flex justify-center items-center gap-2 mb-2">
-                <Terminal className="text-primary" />
-                <p className="font-bold text-lg">ProxyStore</p>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <FirebaseClientProvider>
+            <Header />
+            <main className="flex-grow container mx-auto px-4 py-8">
+              {children}
+            </main>
+            <footer className="py-6 mt-12 bg-card border-t">
+              <div className="container mx-auto px-4 text-center text-muted-foreground">
+                <div className="flex justify-center items-center gap-2 mb-2">
+                  <Terminal className="text-primary" />
+                  <p className="font-bold text-lg">ProxyStore</p>
+                </div>
+                <p>&copy; {new Date().getFullYear()} ProxyStore. All rights reserved.</p>
               </div>
-              <p>&copy; {new Date().getFullYear()} ProxyStore. All rights reserved.</p>
-            </div>
-          </footer>
-          <Toaster />
-        </FirebaseClientProvider>
+            </footer>
+            <Toaster />
+          </FirebaseClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

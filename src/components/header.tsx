@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Terminal } from 'lucide-react';
 import UserNav from './user-nav';
+import { ThemeToggle } from './theme-toggle';
 
 export default function Header() {
   return (
@@ -41,6 +42,7 @@ export default function Header() {
               <span className="font-bold">ProxyStore</span>
             </Link>
           </div>
+          <ThemeToggle />
           <UserNav />
         </div>
       </div>
