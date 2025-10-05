@@ -116,7 +116,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
           </DialogHeader>
           <div className="mt-4 flex flex-col gap-4">
             <Button asChild size="lg" onClick={handleSubscribeClick}>
-              <Link href="/#" target="_blank">
+              <Link href="https://www.youtube.com/@Panel_007" target="_blank">
                 <Youtube className="mr-2" />
                 Subscribe Now
               </Link>

@@ -44,7 +44,7 @@ export default function RootLayout({
                 </div>
                 <div className="flex justify-center items-center gap-4">
                   <p>&copy; {new Date().getFullYear()} ProxyStore. All rights reserved.</p>
-                  <Link href="/#" target="_blank" className="flex items-center gap-1 hover:text-primary transition-colors">
+                  <Link href="https://www.youtube.com/@Panel_007" target="_blank" className="flex items-center gap-1 hover:text-primary transition-colors">
                     <Youtube className="w-4 h-4" />
                     <span>Subscribe</span>
                   </Link>
