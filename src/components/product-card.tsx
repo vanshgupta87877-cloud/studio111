@@ -61,8 +61,14 @@ export function ProductCard({ product }: ProductCardProps) {
             <StarRating rating={product.rating} />
         </div>
       </CardContent>
-      <CardFooter className="p-4 pt-0">
+      <CardFooter className="p-4 pt-0 flex-col gap-2">
         <Button asChild className="w-full">
+          <Link href={`/product/${product.id}`}>
+             <Download className="mr-2 h-4 w-4" />
+             Free Download
+          </Link>
+        </Button>
+        <Button asChild className="w-full" variant="outline">
           <Link href={`/product/${product.id}`}>
              <Send className="mr-2 h-4 w-4" />
              Join Telegram Channel
