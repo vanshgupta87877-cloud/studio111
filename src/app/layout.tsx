@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { AuthProvider } from '@/context/auth-provider';
 import Header from '@/components/header';
 import { Terminal } from 'lucide-react';
 import { FirebaseClientProvider } from '@/firebase';
@@ -25,22 +24,20 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased min-h-screen flex flex-col">
         <FirebaseClientProvider>
-          <AuthProvider>
-            <Header />
-            <main className="flex-grow container mx-auto px-4 py-8">
-              {children}
-            </main>
-            <footer className="py-6 mt-12 bg-card border-t">
-              <div className="container mx-auto px-4 text-center text-muted-foreground">
-                <div className="flex justify-center items-center gap-2 mb-2">
-                  <Terminal className="text-primary" />
-                  <p className="font-bold text-lg">ProxyStore</p>
-                </div>
-                <p>&copy; {new Date().getFullYear()} ProxyStore. All rights reserved.</p>
+          <Header />
+          <main className="flex-grow container mx-auto px-4 py-8">
+            {children}
+          </main>
+          <footer className="py-6 mt-12 bg-card border-t">
+            <div className="container mx-auto px-4 text-center text-muted-foreground">
+              <div className="flex justify-center items-center gap-2 mb-2">
+                <Terminal className="text-primary" />
+                <p className="font-bold text-lg">ProxyStore</p>
               </div>
-            </footer>
-            <Toaster />
-          </AuthProvider>
+              <p>&copy; {new Date().getFullYear()} ProxyStore. All rights reserved.</p>
+            </div>
+          </footer>
+          <Toaster />
         </FirebaseClientProvider>
       </body>
     </html>

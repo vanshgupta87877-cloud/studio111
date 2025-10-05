@@ -2,23 +2,26 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { useAuth } from '@/context/auth-provider';
+import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { FcGoogle } from 'react-icons/fc';
+import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 
 export default function SignUpPage() {
-  const { signInWithGoogle, user } = useAuth();
+  const { user } = useUser();
+  const auth = useAuth();
   const router = useRouter();
 
   if (user) {
     router.push('/dashboard');
     return null;
   }
-
+  
   const handleSignUp = async () => {
+    const provider = new GoogleAuthProvider();
     try {
-      await signInWithGoogle();
-      // The user will be redirected to the dashboard from the auth provider
+      await signInWithPopup(auth, provider);
+      router.push('/dashboard');
     } catch (error) {
       console.error('Sign up failed', error);
       // Optionally, show an error to the user

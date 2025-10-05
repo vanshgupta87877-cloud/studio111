@@ -1,6 +1,6 @@
 'use client';
 
-import { useAuth } from '@/context/auth-provider';
+import { useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -25,15 +25,15 @@ const purchasedProducts = [
 ];
 
 export default function DashboardPage() {
-  const { user, loading } = useAuth();
+  const { user, isUserLoading } = useUser();
   const router = useRouter();
   const { toast } = useToast();
 
   useEffect(() => {
-    if (!loading && !user) {
+    if (!isUserLoading && !user) {
       router.push('/');
     }
-  }, [user, loading, router]);
+  }, [user, isUserLoading, router]);
 
   const handleCopy = (key: string) => {
     navigator.clipboard.writeText(key);
@@ -43,7 +43,7 @@ export default function DashboardPage() {
     });
   };
 
-  if (loading || !user) {
+  if (isUserLoading || !user) {
     return (
       <div className="space-y-8">
         <div>

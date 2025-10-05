@@ -1,6 +1,6 @@
 'use client';
 
-import { useAuth } from '@/context/auth-provider';
+import { useAuth, useUser } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -15,20 +15,27 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Link from 'next/link';
 import { LogIn, LogOut, User as UserIcon, LayoutDashboard } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 
 export default function UserNav() {
-  const { user, signInWithGoogle, signOut } = useAuth();
+  const { user } = useUser();
+  const auth = useAuth();
   const router = useRouter();
 
+  const handleSignIn = async () => {
+    const provider = new GoogleAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+      router.push('/dashboard');
+    } catch (error) {
+      console.error("Error signing in with Google: ", error);
+    }
+  };
+
   const handleSignOut = async () => {
-    await signOut();
+    await signOut(auth);
     router.push('/');
   };
-  
-  const handleSignIn = async () => {
-    await signInWithGoogle();
-    router.push('/dashboard');
-  }
 
   if (!user) {
     return (
