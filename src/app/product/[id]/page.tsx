@@ -11,10 +11,12 @@ import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { ShieldCheck, Zap, GaugeCircle, Download, Youtube } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { useToast } from '@/hooks/use-toast';
 
 export default function ProductPage({ params }: { params: { id: string } }) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
+  const { toast } = useToast();
 
   const product = products.find((p) => p.id === params.id);
 
@@ -33,6 +35,16 @@ export default function ProductPage({ params }: { params: { id: string } }) {
     // For now, we'll just assume they subscribed.
     setIsSubscribed(true);
     // The link will open in a new tab, so we don't need to do anything else here.
+  };
+
+  const handleDownloadClick = () => {
+    if (!isSubscribed) {
+      toast({
+        title: 'Subscription Required',
+        description: 'Please subscribe to the channel to unlock the download.',
+        variant: 'destructive',
+      });
+    }
   };
 
   return (
@@ -109,12 +121,19 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                 Subscribe Now
               </Link>
             </Button>
-            <Button asChild size="lg" disabled={!isSubscribed} variant="secondary">
-              <Link href="https://t.me/+OSdxXt2WVgJlMTdl" target="_blank">
+            {isSubscribed ? (
+                <Button asChild size="lg" variant="secondary">
+                  <Link href="https://t.me/+OSdxXt2WVgJlMTdl" target="_blank">
+                    <Download className="mr-2" />
+                    Download
+                  </Link>
+                </Button>
+            ) : (
+              <Button size="lg" variant="secondary" onClick={handleDownloadClick}>
                 <Download className="mr-2" />
                 Download
-              </Link>
-            </Button>
+              </Button>
+            )}
           </div>
         </DialogContent>
       </Dialog>
