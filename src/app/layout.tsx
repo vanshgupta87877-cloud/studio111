@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/header';
-import { Terminal } from 'lucide-react';
+import { Terminal, Youtube } from 'lucide-react';
 import { FirebaseClientProvider } from '@/firebase';
 import { ThemeProvider } from '@/components/theme-provider';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'ProxyStore',
@@ -41,7 +42,13 @@ export default function RootLayout({
                   <Terminal className="text-primary" />
                   <p className="font-bold text-lg">ProxyStore</p>
                 </div>
-                <p>&copy; {new Date().getFullYear()} ProxyStore. All rights reserved.</p>
+                <div className="flex justify-center items-center gap-4">
+                  <p>&copy; {new Date().getFullYear()} ProxyStore. All rights reserved.</p>
+                  <Link href="/#" target="_blank" className="flex items-center gap-1 hover:text-primary transition-colors">
+                    <Youtube className="w-4 h-4" />
+                    <span>Subscribe</span>
+                  </Link>
+                </div>
               </div>
             </footer>
             <Toaster />
