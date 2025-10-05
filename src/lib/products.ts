@@ -14,7 +14,7 @@ export type Product = {
 export const products: Product[] = [
   {
     id: 'prod_001',
-    name: 'Quantum-Flux Proxy Server',
+    name: 'Diwali lobby Update Plus',
     description: 'Ultra-low latency proxy server files optimized for Free Fire. Experience unparalleled speed and stability with our Quantum-Flux technology, giving you the competitive edge.',
     price: 0,
     imageUrl: 'https://picsum.photos/seed/1/600/300',
@@ -57,3 +57,4 @@ export const products: Product[] = [
     rating: 3,
   },
 ];
+

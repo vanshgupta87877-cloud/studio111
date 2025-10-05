@@ -13,7 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 const purchasedProducts = [
   {
     id: 'prod_001',
-    name: 'Quantum-Flux Proxy Server',
+    name: 'Diwali lobby Update Plus',
   },
   {
     id: 'prod_004',
