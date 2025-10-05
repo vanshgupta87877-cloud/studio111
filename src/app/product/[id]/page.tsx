@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -111,7 +112,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             <Button asChild size="lg" disabled={!isSubscribed} variant="secondary">
               <Link href="https://t.me/+OSdxXt2WVgJlMTdl" target="_blank">
                 <Download className="mr-2" />
-                Only Download
+                Download
               </Link>
             </Button>
           </div>
