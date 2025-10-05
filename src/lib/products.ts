@@ -31,7 +31,7 @@ export const products: Product[] = [
     imageUrl: 'https://picsum.photos/seed/1/600/300',
     iconUrl: 'https://picsum.photos/seed/1/100/100',
     version: '2.4.1',
-    updatedAt: 'Updated at Sep 27, 2025',
+    updatedAt: 'Updated at Sep 27',
     rating: 3,
     views: 4000000,
     reviews: [
@@ -59,7 +59,7 @@ export const products: Product[] = [
     imageUrl: 'https://picsum.photos/seed/2/600/300',
     iconUrl: 'https://picsum.photos/seed/2/100/100',
     version: '2.4.1',
-    updatedAt: 'Updated at Sep 27, 2025',
+    updatedAt: 'Updated at Aug 8',
     rating: 2,
     views: 3000000,
     reviews: [
@@ -80,7 +80,7 @@ export const products: Product[] = [
     imageUrl: 'https://picsum.photos/seed/3/600/300',
     iconUrl: 'https://picsum.photos/seed/3/100/100',
     version: '2.4_1',
-    updatedAt: 'Updated at Sep 27, 2025',
+    updatedAt: 'Updated at Jun 5',
     rating: 3,
     views: 5000000,
     reviews: [
@@ -108,7 +108,7 @@ export const products: Product[] = [
     imageUrl: 'https://picsum.photos/seed/4/600/300',
     iconUrl: 'https://picsum.photos/seed/4/100/100',
     version: '2.4.1',
-    updatedAt: 'Updated at Sep 27, 2025',
+    updatedAt: 'Updated at Jan 6',
     rating: 3,
     views: 2500000,
     reviews: [
