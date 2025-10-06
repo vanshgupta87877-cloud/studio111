@@ -30,9 +30,11 @@ export default function SignUpPage() {
     try {
       await signInWithPopup(auth, provider);
       router.push('/dashboard');
-    } catch (error) {
-      console.error('Sign up failed', error);
-      // Optionally, show an error to the user
+    } catch (error: any) {
+      // Don't log an error if the user cancels the popup
+      if (error.code !== 'auth/cancelled-popup-request') {
+        console.error('Sign up failed', error);
+      }
     }
   };
 
