@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { User as UserIcon, Loader2 } from 'lucide-react';
+import { User as UserIcon, Loader2, ShieldCheck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { submitComplaint } from '@/ai/flows/submit-complaint-flow';
 
@@ -20,8 +20,12 @@ export default function ProfilePage() {
 
   const [displayName, setDisplayName] = useState(user?.displayName || '');
   const [complaint, setComplaint] = useState('');
+  const [adsenseCode, setAdsenseCode] = useState('');
   const [isUpdating, setIsUpdating] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSavingAdsense, setIsSavingAdsense] = useState(false);
+  
+  const isAdmin = user?.email === 'vanshgupta87877@gmail.com';
 
   if (isUserLoading) {
     return <div className="flex justify-center items-center h-full"><Loader2 className="animate-spin h-8 w-8" /></div>;
@@ -82,6 +86,16 @@ export default function ProfilePage() {
     }
   };
 
+  const handleAdsenseSave = async () => {
+    setIsSavingAdsense(true);
+    await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API call
+    toast({
+      title: 'AdSense Code Saved',
+      description: 'Your AdSense code snippet has been updated.',
+    });
+    setIsSavingAdsense(false);
+  }
+
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div className="text-center">
@@ -122,6 +136,31 @@ export default function ProfilePage() {
           </div>
         </CardContent>
       </Card>
+      
+      {isAdmin && (
+        <Card className="border-primary/50">
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="text-primary h-6 w-6" />
+              <CardTitle>Admin Panel</CardTitle>
+            </div>
+            <CardDescription>Enter your AdSense code snippet here.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <Textarea
+                value={adsenseCode}
+                onChange={(e) => setAdsenseCode(e.target.value)}
+                placeholder="<script async src=...></script>"
+                rows={5}
+              />
+              <Button onClick={handleAdsenseSave} disabled={isSavingAdsense} className="w-full">
+                {isSavingAdsense ? <Loader2 className="animate-spin" /> : 'Save AdSense Code'}
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardHeader>
